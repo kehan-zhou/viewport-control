@@ -1,0 +1,30 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35919.96
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ViewportControl", "src\ViewportControl\ViewportControl.csproj", "{7307D72A-0EC4-45B1-A549-018F47923FB1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ViewportControl.Demo", "demos\ViewportControl.Demo\ViewportControl.Demo.csproj", "{C3EB752A-A1C1-4A9D-9A15-45139C12339D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7307D72A-0EC4-45B1-A549-018F47923FB1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7307D72A-0EC4-45B1-A549-018F47923FB1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7307D72A-0EC4-45B1-A549-018F47923FB1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7307D72A-0EC4-45B1-A549-018F47923FB1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C3EB752A-A1C1-4A9D-9A15-45139C12339D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C3EB752A-A1C1-4A9D-9A15-45139C12339D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C3EB752A-A1C1-4A9D-9A15-45139C12339D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C3EB752A-A1C1-4A9D-9A15-45139C12339D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {F0B5752E-9DDD-404A-B9FE-F1562FC3FFCB}
+	EndGlobalSection
+EndGlobal
