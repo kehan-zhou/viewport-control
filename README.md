@@ -3,98 +3,74 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Platform: WinForms](https://img.shields.io/badge/Platform-WinForms-blue)
 
-_A lightweight, zoomable, and pannable custom control for WinForms applications._
+**A WinForms viewport implementing editor-grade infinite canvas navigation (cursor-centric zoom & pan).**
+> Designed for editors and tools — provides camera navigation so you only implement rendering.
+
+## ✨ What Problem It Solves
+
+WinForms has no built-in concept of an editor viewport.
+Typical implementations suffer from:
+- Zoom drifting away from the cursor
+- Inconsistent panning at different zoom levels
+- Manual coordinate math everywhere
+- Rendering tightly coupled with transforms
+
+`ViewportControl` provides a ready-made navigation model:
+- Cursor-anchored zoom
+- Smooth panning
+- Infinite world space
+- Stable world ↔ screen transform
+
+Focus on drawing, not camera math.
 
 ## 🎬 Demo Preview
 
 ![Demo](./assets/demo.gif)
 
-## ✨ Features
-
-- 🖱️ Zoom and pan support
-- 🔁 Coordinate transformation: `ScreenToWorld` and `WorldToScreen`
-- 🎨 Custom drawing via `Render` event
-- 🪶 Lightweight and fast rendering
-- 🧩 Easy to integrate into existing WinForms applications
-- 🧪 Demo app included to showcase real-world usage
-
-## 📦 Project Structure
-
-```txt
-ViewportControl/ 
-├── assets/ 
-├── demos/ 
-│  └── ViewportControl.Demo/   # WinForms demo application 
-├── src/ 
-│  └── ViewportControl/   # The control implementation
-├── CODE_OF_CONDUCT.md 
-├── .gitignore 
-├── LICENSE 
-├── README.md
-└── ViewportControl.sln
-```
-
-## 🚀 Getting Started
-
-To get started using `ViewportControl` in your WinForms application:
-
-### Step 1: Open the Solution
-
-Open `ViewportControl.sln` in Visual Studio.
-
-### Step 2: Run the Demo
-Build and run the ViewportControl.Demo project located in the `demos` folder to see the control in action. 
-
-## ⚙️ Usage
-
-You can use `ViewportControl` just like any other WinForms control. Here's how:
-
-1. Add a reference to the `ViewportControl` project in your WinForms application.
-2. Add the `Viewport` control manually in code, or compile the control into a DLL and add it to your toolbox.
-
-### Example
-
-```csharp
-var viewport = new Viewport();
-viewport.Dock = DockStyle.Fill;
+## ⚡ Quick Example
+Create a zoomable world-space canvas and draw a rectangle in world coordinates:
+```c#
+var viewport = new Viewport { Dock = DockStyle.Fill };
 this.Controls.Add(viewport);
-```
 
-### Coordinate Conversion
-
-The control provides easy methods to convert between screen and world coordinates:
-
-```csharp
-PointF worldPoint = viewport.ScreenToWorld(screenPoint);
-PointF screenPoint = viewport.WorldToScreen(worldPoint);
-```
-
-### Reset View
-
-Can reset zoom and pan to the default state:
-
-```csharp
-viewport.ResetView();
-```
-
-### Handling Custom Drawing
-
-Use the `Render` event for custom drawing:
-
-```csharp
 viewport.Render += (s, e) =>
 {
-    e.Graphics.DrawRectangle(Pens.Red, new Rectangle(10, 10, 100, 100))
+    e.Graphics.DrawRectangle(Pens.Red, -50, -50, 100, 100);
 };
 ```
 
-**💡 Paint Event vs Render Event**
+Handle input in world space:
+```c#
+private void viewport_MouseDown(object sender, MouseEventArgs e)
+{
+    var world = viewport.ScreenToWorld(e.Location);
+    Console.WriteLine(world);
+}
+```
 
-| Aspect | **Paint** | **Render** |
-|---------------------------|-------------------------------------------------------|-------------------------------------------------------|
-| **When it occurs** | Before any coordinate transforms. | After coordinate transforms. |
-| **Usage** | For UI elements that don't require world-space coordinates (e.g., static overlays, grid lines, toolbars). | For custom drawings that depend on the world space (e.g., zoomable or pannable content). |
-| **Transformations** | Does not take zoom/pan into account. | Takes zoom and pan into account. |
+Zooming and panning are handled automatically.
+
+## 🧠 Core Concepts
+
+| **Concept** | **Meaning** |
+|---------------------------|-------------------------------------------------------|
+| World space | Infinite logical coordinates you draw in |
+| Screen space | Actual pixels on the control |
+| Viewport transform | Automatically handled camera transform |
+| Render event | Draw in world coordinates |
+
+
+## 📦 Installation
+**Via NuGet (Recommended)**
+- Add package source: https://nuget.pkg.github.com/kehan-zhou/index.json
+- Install: ViewportControl
+
+## 🧩 Typical Use Cases
+- Level editors
+- Node graph editors
+- CAD-like tools
+- Tile map editors
+- 2D scene authoring tools
 
 ## 📄 License
 
@@ -106,22 +82,6 @@ See the [LICENSE](LICENSE) file for full details.
 
 ## 🤝 Contributing
 
-Contributions are welcome! Whether it's bug fixes, improvements, or feature requests - your input makes ViewportControl better for everyone.
+PRs and issues welcome.
 
-### How to Contribute
-
-1. **Fork** the repository.
-2. **Create a new branch** for your feature or bugfix.
-3. **Make your changes** and test them thoroughly.
-4. **Submit a pull request** describing your changes.
-
-Please follow the existing coding style and include appropriate comments and documentation. For major changes, open an issue first to discuss what you'd like to do.
-
-## 🙏 Acknowledgements
-
-- Inspired by various custom graphics and CAD-style WinForms applications.
-- Thanks to the .NET community for tools, libraries, and documentation.
-- Special thanks to contributors and users who provide feedback and ideas.
-
-If you've found this control useful, consider giving it a ⭐ on GitHub and sharing it with others!
-
+For major changes, please open an issue first.
