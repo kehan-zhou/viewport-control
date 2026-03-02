@@ -62,7 +62,7 @@ Zooming and panning are handled automatically.
 
 ## 📦 Installation
 
-**Option1 - GitHub Packages (development feed)**
+**Option 1 - GitHub Packages (development feed)**
 
 Requires a GitHub Personal Access Token.
 
@@ -76,7 +76,7 @@ Install:
 dotnet add package ViewportControl
 ```
 
-**Option2 - Build from source (simplest)**
+**Option 2 - Build from source (simplest)**
 1. Clone the repository
 2. Open `ViewportControl.sln`
 3. Build Release configuration
