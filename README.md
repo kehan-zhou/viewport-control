@@ -61,10 +61,28 @@ Zooming and panning are handled automatically.
 
 
 ## 📦 Installation
-**Via NuGet (Recommended)**
-- Add package source: https://nuget.pkg.github.com/kehan-zhou/index.json
-- Install: ViewportControl
 
+**Option1 - GitHub Packages (development feed)**
+
+Requires a GitHub Personal Access Token.
+
+Add source: 
+```bash
+dotnet nuget add source https://nuget.pkg.github.com/kehan-zhou/index.json --name github --username YOUR_GITHUB_USERNAME --password YOUR_GITHUB_TOKEN --store-password-in-clear-text
+```
+
+Install:
+```bash
+dotnet add package ViewportControl
+```
+
+**Option2 - Build from source (simplest)**
+1. Clone the repository
+2. Open `ViewportControl.sln`
+3. Build Release configuration
+4. Reference the generated DLL `src/ViewportControl/bin/Release/ViewportControl.dll`
+
+No NuGet configuration required.
 ## 🧩 Typical Use Cases
 - Level editors
 - Node graph editors
